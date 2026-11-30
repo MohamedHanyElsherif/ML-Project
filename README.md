@@ -13,7 +13,7 @@ The dataset is located in:
 `data/`
 
 ### 3. Images Dataset
-**Download:** [Flowers Recognition – Kaggle](https://www.kaggle.com/datasets/alxmamaev/flowers-recognition)
+**Download:** https://www.kaggle.com/datasets/kausthubkannan/5-flower-types-classification-dataset
 
 **Setup:**
 1. Download the dataset and extract the ZIP file.
