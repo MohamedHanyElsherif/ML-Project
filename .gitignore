@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# downloaded archive, the extracted CSVs are committed under data/raw/
+data/_download/
