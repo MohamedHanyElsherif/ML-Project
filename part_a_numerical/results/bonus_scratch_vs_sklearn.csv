@@ -1,0 +1,3 @@
+implementation,MAE,RMSE,R2
+from scratch (gradient descent),1.0248,1.5233,0.8289
+scikit-learn (closed form),1.0248,1.5233,0.8289

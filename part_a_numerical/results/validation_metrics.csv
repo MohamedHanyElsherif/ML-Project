@@ -1,0 +1,4 @@
+model,MAE,RMSE,R2
+Linear Regression,0.8943,1.4542,0.8418
+Ridge (alpha=17.8),0.8806,1.4476,0.8433
+"KNN (k=5, distance, p=2)",1.359,1.9934,0.7028

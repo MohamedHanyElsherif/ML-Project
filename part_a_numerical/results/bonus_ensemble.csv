@@ -1,0 +1,5 @@
+model,MAE,RMSE,R2
+Linear Regression,1.0248,1.5233,0.8289
+Ridge (alpha=17.8),1.0056,1.5101,0.8318
+"KNN (k=5, distance, p=2)",1.5616,2.1106,0.6715
+Voting (Linear + KNN),1.0871,1.5521,0.8223
