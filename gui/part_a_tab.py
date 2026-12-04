@@ -103,13 +103,3 @@ def render():
             }
             st.json(defaults_used)
 
-
-if __name__ == "__main__":
-    models, meta = load_part_a()
-    print("models loaded:", list(models.keys()))
-    grade, raw = predict_grade(
-        models["Best model: " + meta["best_model"]], meta,
-        {"G1": 13, "G2": 14, "studytime": 3, "failures": 0, "absences": 4,
-         "higher": "yes", "course": "math"},
-    )
-    print(f"predicted G3 = {grade:.2f} (raw {raw:.3f})")

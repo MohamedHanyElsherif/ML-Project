@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image
 from skimage.color import rgb2gray, rgb2hsv
 from skimage.feature import hog
+from part_a_tab import render as render_part_a
 
 
 # =========================================================
@@ -497,22 +498,7 @@ elif st.session_state.page == "Text":
 elif st.session_state.page == "Numerical":
 
     st.title("📊 Numerical Prediction")
+
     render_back_button()
 
-    st.markdown(
-        """
-        <div class="result-card" style="padding: 38px 20px;">
-            <div style="font-size: 48px;">📈</div>
-            <h3 style="color:#17243A;">Numerical Prediction</h3>
-            <p style="color:#64748B; line-height:1.7;">
-                This section is reserved for numerical machine learning
-                models. It will be connected when the numerical models
-                and their preprocessing files are ready.
-            </p>
-            <p style="color:#64748B; font-size:14px; font-weight:600;">
-                Coming Soon
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    render_part_a()
