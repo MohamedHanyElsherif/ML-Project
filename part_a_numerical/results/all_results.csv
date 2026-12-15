@@ -1,10 +1,7 @@
-model,setup,MAE,RMSE,R2
-Linear Regression,A: all features,1.0248,1.5233,0.8289
-Ridge (alpha=17.8),A: all features,1.0056,1.5101,0.8318
-"KNN (k=5, distance, p=2)",A: all features,1.5616,2.1106,0.6715
-Baseline (mean of train),A: all features,2.8268,3.7121,-0.0163
-Linear Regression (no G1/G2),C: without G1/G2,2.6106,3.5344,0.0787
-"KNN (no G1/G2, k=16)",C: without G1/G2,2.5867,3.5104,0.0912
-Voting (Linear + KNN),A: bonus ensemble,1.0871,1.5521,0.8223
-from scratch (gradient descent),A: bonus from scratch,1.0248,1.5233,0.8289
-scikit-learn (closed form),A: bonus from scratch,1.0248,1.5233,0.8289
+model,MAE,RMSE,R2
+Linear Regression,1.0248,1.5233,0.8289
+"KNN (k=5, distance, p=2)",1.5616,2.1106,0.6715
+Baseline (mean of train),2.8268,3.7121,-0.0163
+Voting (Linear + KNN),1.0871,1.5521,0.8223
+from scratch (gradient descent),1.0248,1.5233,0.8289
+scikit-learn (closed form),1.0248,1.5233,0.8289

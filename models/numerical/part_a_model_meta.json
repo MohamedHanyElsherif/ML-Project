@@ -1,0 +1,313 @@
+{
+  "target": {
+    "name": "G3",
+    "min": 0,
+    "max": 20,
+    "description": "final course grade"
+  },
+  "dataset": "UCI Student Performance, 1044 course records",
+  "random_state": 42,
+  "best_model": "Linear Regression",
+  "best_model_file": "models/part_a_best_model.joblib",
+  "models": {
+    "Linear Regression": "models/part_a_linear_regression.joblib",
+    "KNN (k=5, distance, p=2)": "models/part_a_knn_regressor.joblib"
+  },
+  "input_order": [
+    "age",
+    "Medu",
+    "Fedu",
+    "traveltime",
+    "studytime",
+    "failures",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc",
+    "health",
+    "absences",
+    "G1",
+    "G2",
+    "school",
+    "sex",
+    "address",
+    "famsize",
+    "Pstatus",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "guardian",
+    "schoolsup",
+    "famsup",
+    "paid",
+    "activities",
+    "nursery",
+    "higher",
+    "internet",
+    "romantic",
+    "course"
+  ],
+  "features": {
+    "age": {
+      "type": "numeric",
+      "min": 15.0,
+      "max": 21.0,
+      "default": 17.0
+    },
+    "Medu": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 4.0,
+      "default": 3.0
+    },
+    "Fedu": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 4.0,
+      "default": 2.0
+    },
+    "traveltime": {
+      "type": "numeric",
+      "min": 1.0,
+      "max": 4.0,
+      "default": 1.0
+    },
+    "studytime": {
+      "type": "numeric",
+      "min": 1.0,
+      "max": 4.0,
+      "default": 2.0
+    },
+    "failures": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 3.0,
+      "default": 0.0
+    },
+    "famrel": {
+      "type": "numeric",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 4.0
+    },
+    "freetime": {
+      "type": "numeric",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 3.0
+    },
+    "goout": {
+      "type": "numeric",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 3.0
+    },
+    "Dalc": {
+      "type": "numeric",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 1.0
+    },
+    "Walc": {
+      "type": "numeric",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 2.0
+    },
+    "health": {
+      "type": "numeric",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 4.0
+    },
+    "absences": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 56.0,
+      "default": 2.0
+    },
+    "G1": {
+      "type": "numeric",
+      "min": 0,
+      "max": 20,
+      "default": 11.0
+    },
+    "G2": {
+      "type": "numeric",
+      "min": 0,
+      "max": 20,
+      "default": 11.0
+    },
+    "school": {
+      "type": "categorical",
+      "options": [
+        "GP",
+        "MS"
+      ],
+      "default": "GP"
+    },
+    "sex": {
+      "type": "categorical",
+      "options": [
+        "F",
+        "M"
+      ],
+      "default": "F"
+    },
+    "address": {
+      "type": "categorical",
+      "options": [
+        "R",
+        "U"
+      ],
+      "default": "U"
+    },
+    "famsize": {
+      "type": "categorical",
+      "options": [
+        "GT3",
+        "LE3"
+      ],
+      "default": "GT3"
+    },
+    "Pstatus": {
+      "type": "categorical",
+      "options": [
+        "A",
+        "T"
+      ],
+      "default": "T"
+    },
+    "Mjob": {
+      "type": "categorical",
+      "options": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "default": "other"
+    },
+    "Fjob": {
+      "type": "categorical",
+      "options": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "default": "other"
+    },
+    "reason": {
+      "type": "categorical",
+      "options": [
+        "course",
+        "home",
+        "other",
+        "reputation"
+      ],
+      "default": "course"
+    },
+    "guardian": {
+      "type": "categorical",
+      "options": [
+        "father",
+        "mother",
+        "other"
+      ],
+      "default": "mother"
+    },
+    "schoolsup": {
+      "type": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    "famsup": {
+      "type": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "yes"
+    },
+    "paid": {
+      "type": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    "activities": {
+      "type": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    "nursery": {
+      "type": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "yes"
+    },
+    "higher": {
+      "type": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "yes"
+    },
+    "internet": {
+      "type": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "yes"
+    },
+    "romantic": {
+      "type": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    "course": {
+      "type": "categorical",
+      "options": [
+        "math",
+        "portuguese"
+      ],
+      "default": "portuguese"
+    }
+  },
+  "test_metrics": {
+    "Linear Regression": {
+      "MAE": 1.0248,
+      "RMSE": 1.5233,
+      "R2": 0.8289
+    },
+    "KNN (k=5, distance, p=2)": {
+      "MAE": 1.5616,
+      "RMSE": 2.1106,
+      "R2": 0.6715
+    },
+    "Baseline (mean of train)": {
+      "MAE": 2.8268,
+      "RMSE": 3.7121,
+      "R2": -0.0163
+    }
+  }
+}

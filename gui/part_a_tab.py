@@ -7,7 +7,7 @@ import joblib
 import pandas as pd
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-MODELS_DIR = PROJECT_DIR / "models"
+MODELS_DIR = PROJECT_DIR  / "models"/ "numerical"
 
 # The fields the user actually fills in. Everything else in the model is filled from the
 # defaults stored in the metadata, so the form stays short instead of asking for 33 values.
@@ -28,8 +28,13 @@ FORM_FIELDS = [
 def load_part_a():
     """Return {model name: fitted pipeline} and the metadata dictionary."""
     meta = json.loads((MODELS_DIR / "part_a_model_meta.json").read_text(encoding="utf-8"))
-    models = {name: joblib.load(PROJECT_DIR / path) for name, path in meta["models"].items()}
-    models["Best model: " + meta["best_model"]] = joblib.load(PROJECT_DIR / meta["best_model_file"])
+    models = {
+        name: joblib.load(MODELS_DIR / Path(path).name)
+        for name, path in meta["models"].items()
+    }
+    models["Best model: " + meta["best_model"]] = joblib.load(
+        MODELS_DIR / Path(meta["best_model_file"]).name
+    )
     return models, meta
 
 

@@ -14,31 +14,31 @@ from part_a_tab import render as render_part_a
 # =========================================================
 # 1. PATHS
 # =========================================================
-
 BASE = Path(__file__).resolve().parent.parent
 
-IMAGE_DIR = BASE / "ImageModel" / "outputs"
-TEXT_DIR = BASE / "TextModel"
+MODELS_DIR = BASE / "models"
+IMAGE_DIR = BASE / "part_b_images" / "outputs"
 
 IMAGE_MODELS = {
-    "Logistic Regression": IMAGE_DIR / "logistic_regression_model.joblib",
-    "KNN": IMAGE_DIR / "knn_model.joblib",
-    "K-Means": IMAGE_DIR / "kmeans_model.joblib",
+    "Logistic Regression": MODELS_DIR /"image"/ "image_logistic_regression_model.joblib",
+    "KNN": MODELS_DIR / "image"/ "image_knn_model.joblib",
+    "K-Means": MODELS_DIR / "image"/ "image_kmeans_model.joblib",
 }
 
 TEXT_MODELS = {
-    "Logistic Regression": TEXT_DIR / "logistic_regression.pkl",
-    "Linear SVM": TEXT_DIR / "linear_svm.pkl",
+    "Logistic Regression": MODELS_DIR /"text"/ "text_logistic_regression.pkl",
+    "Linear SVM": MODELS_DIR / "text"/ "text_linear_svm.pkl",
 }
 
+# Models
+PCA_PATH = MODELS_DIR / "image" / "image_kmeans_pca.joblib"
+VECTORIZER_PATH = MODELS_DIR / "text"/ "text_tfidf_vectorizer.pkl"
+
+# Other files stay in ImageModel/outputs
 CLASS_NAMES_PATH = IMAGE_DIR / "class_names.joblib"
 CLUSTER_MAPPING_PATH = IMAGE_DIR / "kmeans_cluster_mapping.joblib"
-PCA_PATH = IMAGE_DIR / "kmeans_pca.joblib"
 SCALER_PATH = IMAGE_DIR / "feature_scaler.joblib"
 FEATURE_PCA_PATH = IMAGE_DIR / "feature_pca.joblib"
-VECTORIZER_PATH = TEXT_DIR / "tfidf_vectorizer.pkl"
-
-
 # =========================================================
 # 2. PAGE SETTINGS
 # =========================================================
