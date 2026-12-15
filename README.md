@@ -18,7 +18,7 @@ A multi-task Machine Learning application combining Flower Recognition, SMS Spam
 ### 1. Numerical Dataset
 **Source:** [UCI Student Performance](https://archive.ics.uci.edu/dataset/320/student+performance)
 
-Included in the repository under `data/raw/`.
+Included in the repository under `data`.
 
 ### 2. Text Dataset
 Included in the repository as `data/spam.csv`.
