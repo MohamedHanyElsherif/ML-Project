@@ -311,31 +311,253 @@ if st.session_state.page == "Home":
 
 elif st.session_state.page == "Image":
 
-    st.title("🖼️ Image Classification")
+    # -----------------------------------------------------
+    # WARM PASTEL THEME - IMAGE PAGE
+    # -----------------------------------------------------
+
+    st.markdown("""
+        <style>
+
+        /* Main page background */
+        .stApp {
+            background: linear-gradient(
+                180deg,
+                #f8eee9 0%,
+                #fff9f6 55%,
+                #f5e9e8 100%
+            );
+        }
+
+        /* Main title */
+        h1 {
+            color: #477f80 !important;
+            font-family: sans-serif;
+            font-weight: 800 !important;
+        }
+
+        h2, h3 {
+            color: #a85e79 !important;
+            font-weight: 700 !important;
+        }
+
+        /* Information banner */
+        .image-info {
+            background: linear-gradient(
+                120deg,
+                #eeb5c5,
+                #f5c9b8,
+                #edc0cf
+            );
+            border-radius: 22px;
+            padding: 30px;
+            margin: 15px 0 20px 0;
+            box-shadow: 0 5px 15px rgba(150, 85, 105, 0.13);
+            text-align: center;
+            border: 1px solid #dfa5b6;
+        }
+
+        .image-info h3 {
+            color: #914b68 !important;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .image-info p {
+            color: #704752 !important;
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 0 auto;
+            max-width: 750px;
+        }
+
+        /* Section headings */
+        .section-heading {
+            color: #477f80;
+            font-size: 21px;
+            font-weight: 800;
+            margin: 22px 0 8px 0;
+        }
+
+        /* Upload area */
+        div[data-testid="stFileUploader"] {
+            background: #fcebed;
+            border: 2px solid #d99bad;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(150, 85, 105, 0.07);
+        }
+
+        div[data-testid="stFileUploader"] section {
+            background: transparent;
+        }
+
+        div[data-testid="stFileUploader"] button {
+            background: #c9829b !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 12px !important;
+            font-weight: 700 !important;
+        }
+
+        /* Buttons */
+        .stButton > button {
+            background: linear-gradient(
+                90deg,
+                #c9829b,
+                #d99a83
+            ) !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 14px !important;
+            padding: 12px 20px !important;
+            font-weight: 800 !important;
+            transition: 0.3s ease;
+        }
+
+        .stButton > button:hover {
+            background: linear-gradient(
+                90deg,
+                #b96e89,
+                #c98570
+            ) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(150, 85, 105, 0.22);
+        }
+
+        /* Image preview */
+        div[data-testid="stImage"] {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 20px;
+            border: 1px solid #dfb7bd;
+            box-shadow: 0 5px 15px rgba(130, 90, 90, 0.10);
+        }
+
+        /* Prediction cards */
+        .result-card {
+            background: linear-gradient(
+                145deg,
+                #ffffff,
+                #f9e6eb
+            );
+            border: 1px solid #dfb2c0;
+            border-radius: 20px;
+            padding: 25px 12px;
+            text-align: center;
+            min-height: 125px;
+            box-shadow: 0 5px 15px rgba(150, 85, 105, 0.12);
+        }
+
+        .result-card h4 {
+            color: #477f80;
+            font-size: 15px;
+            font-weight: 750;
+            margin: 0 0 15px 0;
+        }
+
+        .result-card p {
+            color: #a85e79;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        /* Alerts */
+        div[data-testid="stAlert"] {
+            border-radius: 15px;
+        }
+
+        /* Captions */
+        .stCaption {
+            color: #85636b !important;
+        }
+
+        </style>
+    """, unsafe_allow_html=True)
+
+    # -----------------------------------------------------
+    # INTRODUCTION
+    # -----------------------------------------------------
+
+    st.markdown("""
+        <div class="image-info">
+            <h3>🌸 Image Classification </h3>
+            <p>
+                Upload your flower image and discover its predicted
+                class using three different machine learning models.
+                Compare their results in one place!
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
+
+    # -----------------------------------------------------
+    # BACK TO HOME BUTTON - BELOW INTRODUCTION
+    # -----------------------------------------------------
+
+    st.markdown(
+        "<div style='height: 10px;'></div>",
+        unsafe_allow_html=True
+    )
+
     render_back_button()
 
     st.markdown(
-        '<div class="info-panel"><strong style="color:#253858;">Image analyzer</strong><br><span>Upload an image and compare predictions from Logistic Regression, KNN, and K-Means.</span></div>',
-        unsafe_allow_html=True,
+        "<div style='height: 20px;'></div>",
+        unsafe_allow_html=True
     )
-    st.markdown("<br>", unsafe_allow_html=True)
+
+    # -----------------------------------------------------
+    # IMAGE UPLOAD
+    # -----------------------------------------------------
+
+    st.markdown(
+        '<div class="section-heading"> Upload Your Image</div>',
+        unsafe_allow_html=True
+    )
+
+    st.caption("Choose a JPG or PNG image to get started.")
 
     uploaded = st.file_uploader(
-        "Upload an image",
+        "Choose an image",
         type=["jpg", "jpeg", "png"],
         key="image_uploader",
     )
 
+    # -----------------------------------------------------
+    # IMAGE PREVIEW AND PREDICTION
+    # -----------------------------------------------------
+
     if uploaded is not None:
+
         try:
             image = Image.open(uploaded).convert("RGB")
-            st.image(image, caption="Uploaded Image", width=300)
 
-            if st.button("Predict Image", use_container_width=True):
-                with st.spinner("Analyzing image..."):
+            st.markdown(
+                '<div class="section-heading"> Image Preview</div>',
+                unsafe_allow_html=True
+            )
 
-                    # Load saved models and preprocessing objects.
-                    # Streamlit cache prevents repeated disk loading.
+            col1, col2, col3 = st.columns([1, 2, 1])
+
+            with col2:
+                st.image(
+                    image,
+                    caption="Your Uploaded Image",
+                    use_container_width=True,
+                )
+
+            st.markdown("<br>", unsafe_allow_html=True)
+
+            # -------------------------------------------------
+            # PREDICTION
+            # -------------------------------------------------
+
+            if st.button(" Analyze Image", use_container_width=True):
+
+                with st.spinner("Analyzing your image..."):
+
+                    # Load saved models and preprocessing objects
                     models = {
                         name: load_model(str(path))
                         for name, path in IMAGE_MODELS.items()
@@ -347,7 +569,7 @@ elif st.session_state.page == "Image":
                     cluster_to_class = load_model(str(CLUSTER_MAPPING_PATH))
                     class_names = load_model(str(CLASS_NAMES_PATH))
 
-                    # Keep the existing feature extraction and preprocessing.
+                    # Feature extraction and preprocessing
                     raw_features = image_features(image)
                     scaled_features = scaler.transform(raw_features)
                     model_features = feature_pca.transform(scaled_features)
@@ -362,7 +584,7 @@ elif st.session_state.page == "Image":
                     pred2 = models["KNN"].predict(model_features)[0]
                     pred2 = get_class_label(pred2, class_names)
 
-                    # K-Means: model features -> K-Means PCA -> cluster
+                    # K-Means
                     kmeans_features = kmeans_pca.transform(model_features)
                     cluster = int(
                         models["K-Means"].predict(kmeans_features)[0]
@@ -378,32 +600,60 @@ elif st.session_state.page == "Image":
                     else:
                         pred3 = get_class_label(class_index, class_names)
 
-                st.success("Prediction completed!")
-                st.subheader("Model Results")
+                # -------------------------------------------------
+                # RESULTS
+                # -------------------------------------------------
+
+                st.success(" Prediction completed successfully!")
+
+                st.markdown(
+                    '<div class="section-heading"> Model Results</div>',
+                    unsafe_allow_html=True
+                )
 
                 c1, c2, c3 = st.columns(3)
 
-                with c1:
-                    show_result("Logistic Regression", pred1)
+                results = [
+                    (c1, "Logistic Regression", pred1),
+                    (c2, "KNN Classifier", pred2),
+                    (c3, "K-Means", pred3),
+                ]
 
-                with c2:
-                    show_result("KNN Classifier", pred2)
+                for col, model_name, prediction in results:
 
-                with c3:
-                    show_result("K-Means", pred3)
+                    with col:
+                        st.markdown(f"""
+                            <div class="result-card">
+                                <h4>{model_name}</h4>
+                                <p>{prediction}</p>
+                            </div>
+                        """, unsafe_allow_html=True)
+
+                # -------------------------------------------------
+                # MODEL AGREEMENT
+                # -------------------------------------------------
 
                 predictions = [str(pred1), str(pred2), str(pred3)]
 
+                st.markdown("<br>", unsafe_allow_html=True)
+
                 if predictions[0] == predictions[1] == predictions[2]:
-                    st.success("All three models agree on the prediction.")
+
+                    st.success(
+                        " All three models agree on the prediction!"
+                    )
+
                 else:
+
                     st.info(
-                        "The models returned different predictions. "
+                        " The models returned different predictions. "
                         "Compare their results above."
                     )
 
         except Exception as e:
+
             st.error(f"Image prediction error: {e}")
+
 
 
 # =========================================================
