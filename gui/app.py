@@ -187,7 +187,7 @@ with st.sidebar:
 
 if st.session_state.page == "home":
     st.markdown(
-'<div class="hero"><small>Machine learning workspace</small><h1>TriSense</h1>'
+'<div class="hero"><small>Machine learning workspace</small><h1>ML Project</h1>'
 "<p>Images, messages and student grades, predicted in one place.</p></div>",
         unsafe_allow_html=True,
     )
